@@ -1,0 +1,80 @@
+{
+  "categories": {
+    "urgency": {
+      "weight": 12,
+      "words": [
+        "act now",
+        "apply now",
+        "expires today",
+        "final notice",
+        "hurry",
+        "instant",
+        "last chance",
+        "limited time",
+        "offer expires",
+        "urgent"
+      ]
+    },
+    "financial": {
+      "weight": 15,
+      "words": [
+        "100% free",
+        "cash bonus",
+        "double your",
+        "earn extra cash",
+        "extra income",
+        "free money",
+        "make money",
+        "no catch",
+        "no credit check",
+        "save big"
+      ]
+    },
+    "exaggeration": {
+      "weight": 12,
+      "words": [
+        "100% satisfied",
+        "amazing",
+        "guaranteed",
+        "incredible deal",
+        "miracle",
+        "no obligation",
+        "risk free",
+        "risk-free",
+        "unbelievable",
+        "winner"
+      ]
+    },
+    "sales_pressure": {
+      "weight": 10,
+      "words": [
+        "buy now",
+        "click below",
+        "click here",
+        "deal",
+        "discount",
+        "free gift",
+        "free trial",
+        "once in a lifetime",
+        "order now",
+        "special promotion"
+      ]
+    }
+  },
+  "replacements": {
+    "act now": "get started today",
+    "buy now": "explore plans",
+    "click here": "view details",
+    "click below": "see the guide below",
+    "free money": "cost savings",
+    "100% free": "complimentary",
+    "guaranteed": "designed to help",
+    "hurry": "take a look soon",
+    "last chance": "final reminder",
+    "limited time": "available this week",
+    "risk free": "flexible",
+    "risk-free": "flexible",
+    "urgent": "timely",
+    "winner": "selected member"
+  }
+}

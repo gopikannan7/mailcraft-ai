@@ -1,0 +1,216 @@
+{
+  "subjects": {
+    "Product Launch": [
+      "Introducing {product_name}: Built for {audience_label}",
+      "Meet {product_name} — A smarter way to handle {keyword}",
+      "{personal_prefix}Your early look at {product_name}",
+      "New release: {product_name} is officially live"
+    ],
+    "Newsletter": [
+      "{product_name} Digest: Top insights on {keyword}",
+      "This week in {keyword}: Updates from {product_name}",
+      "{personal_prefix}3 takeaways on {keyword} you can use today",
+      "Inside {product_name}: What's new & noteworthy"
+    ],
+    "Promotion": [
+      "{personal_prefix}Save on {product_name} — {offer_short}",
+      "Exclusive {audience_label} offer on {product_name}",
+      "Unlock {offer_short} with {product_name}",
+      "A special thank-you offer on {product_name}"
+    ],
+    "Follow-up": [
+      "{personal_prefix}Quick follow-up regarding {product_name}",
+      "Still thinking about {product_name}?",
+      "Next steps for {product_name} + {keyword}",
+      "Checking in on your {product_name} goals"
+    ],
+    "Re-engagement": [
+      "{personal_prefix}We've updated {product_name} since you last visited",
+      "Ready to revisit {product_name}?",
+      "See what's new in {product_name} for {keyword}",
+      "It's been a while — here's what's new at {product_name}"
+    ],
+    "Welcome": [
+      "Welcome to {product_name}{personal_suffix}!",
+      "Getting started with {product_name} in 3 easy steps",
+      "{personal_prefix}Glad to have you with {product_name}",
+      "Your {product_name} quick-start guide is inside"
+    ]
+  },
+  "greetings": {
+    "Professional": {
+      "named": "Dear {recipient_name},",
+      "named_company": "Dear {recipient_name} ({recipient_company} team),",
+      "generic": "Dear Valued Partner,"
+    },
+    "Friendly": {
+      "named": "Hi {recipient_name},",
+      "named_company": "Hi {recipient_name} at {recipient_company},",
+      "generic": "Hi there,"
+    },
+    "Persuasive": {
+      "named": "Hello {recipient_name},",
+      "named_company": "Hello {recipient_name} — built for {recipient_company},",
+      "generic": "Hello,"
+    },
+    "Informative": {
+      "named": "Hello {recipient_name},",
+      "named_company": "Hello {recipient_name} ({recipient_company}),",
+      "generic": "Hello,"
+    },
+    "Enthusiastic": {
+      "named": "Hi {recipient_name}!",
+      "named_company": "Hi {recipient_name} at {recipient_company}!",
+      "generic": "Hello there!"
+    },
+    "Urgent": {
+      "named": "{recipient_name}, quick update:",
+      "named_company": "{recipient_name} ({recipient_company}), time-sensitive update:",
+      "generic": "Quick time-sensitive update:"
+    },
+    "Casual": {
+      "named": "Hey {recipient_name},",
+      "named_company": "Hey {recipient_name} from {recipient_company},",
+      "generic": "Hey there,"
+    }
+  },
+  "bodies": {
+    "Product Launch": {
+      "opening": "We're excited to share {product_name}, designed specifically for {audience_label} teams looking to improve {keyword}.",
+      "value_prop": "{description}",
+      "offer_block": "To celebrate the launch, you can take advantage of {offer_details}.",
+      "closing": "Explore how {product_name} fits into your workflow and let us know what you think."
+    },
+    "Newsletter": {
+      "opening": "Welcome to the latest edition from {product_name}, curated for {audience_label} readers focused on {keyword}.",
+      "value_prop": "Here is what we're highlighting this week: {description}",
+      "offer_block": "Subscriber perk: {offer_details}.",
+      "closing": "Thank you for reading—reply anytime if there's a topic you'd like us to cover next."
+    },
+    "Promotion": {
+      "opening": "If {keyword} is on your priority list, {product_name} makes it easier to get results faster.",
+      "value_prop": "{description}",
+      "offer_block": "For a short window, enjoy {offer_details} on {product_name}.",
+      "closing": "Take advantage of this offer while it's active and see the difference for yourself."
+    },
+    "Follow-up": {
+      "opening": "I wanted to follow up briefly on {product_name} and how it supports {audience_label} goals around {keyword}.",
+      "value_prop": "As a quick recap: {description}",
+      "offer_block": "As a reminder, {offer_details} is still available for your team.",
+      "closing": "Would you like to take a closer look this week? Happy to answer any questions."
+    },
+    "Re-engagement": {
+      "opening": "It has been a little while since we last connected, and {product_name} has grown with new improvements for {keyword}.",
+      "value_prop": "Here is what's ready for you now: {description}",
+      "offer_block": "To welcome you back, we've prepared {offer_details}.",
+      "closing": "Come take a fresh look whenever you're ready—we'd love to have you back."
+    },
+    "Welcome": {
+      "opening": "Thank you for joining {product_name}! You're now part of a {audience_label} community focused on {keyword}.",
+      "value_prop": "Here is what you can expect: {description}",
+      "offer_block": "As a welcome gift, enjoy {offer_details}.",
+      "closing": "Jump in using the link below, and reach out anytime if you need a hand getting started."
+    }
+  },
+  "ctas": {
+    "Product Launch": [
+      "Explore {product_name}",
+      "See {product_name} in Action",
+      "Get Early Access"
+    ],
+    "Newsletter": [
+      "Read the Full Story",
+      "Explore More Insights",
+      "Visit the Resource Hub"
+    ],
+    "Promotion": [
+      "Claim Your Offer",
+      "Unlock Savings on {product_name}",
+      "Redeem Your Discount"
+    ],
+    "Follow-up": [
+      "Schedule a Quick Chat",
+      "Review Your Next Steps",
+      "Book a 15-Minute Demo"
+    ],
+    "Re-engagement": [
+      "See What's New",
+      "Return to {product_name}",
+      "Revisit Your Account"
+    ],
+    "Welcome": [
+      "Get Started Now",
+      "Complete Your Setup",
+      "Open Your Quick-Start Guide"
+    ]
+  },
+  "tone_modifiers": {
+    "Professional": {
+      "sign_off": "Best regards,",
+      "cta_prefix": "Next step:",
+      "style_note": "Clear, respectful, and outcome-focused."
+    },
+    "Friendly": {
+      "sign_off": "Warmly,",
+      "cta_prefix": "Ready to dive in?",
+      "style_note": "Warm, approachable, and conversational."
+    },
+    "Persuasive": {
+      "sign_off": "To your success,",
+      "cta_prefix": "Don't miss out —",
+      "style_note": "Benefit-driven, confident, and action-oriented."
+    },
+    "Informative": {
+      "sign_off": "Best regards,",
+      "cta_prefix": "Learn more:",
+      "style_note": "Clear, objective, and educational."
+    },
+    "Enthusiastic": {
+      "sign_off": "Excited to connect,",
+      "cta_prefix": "Jump right in:",
+      "style_note": "Upbeat, energetic, and welcoming."
+    },
+    "Urgent": {
+      "sign_off": "Best,",
+      "cta_prefix": "Time-sensitive:",
+      "style_note": "Direct, concise, and focused on immediate action."
+    },
+    "Casual": {
+      "sign_off": "Cheers,",
+      "cta_prefix": "Check it out:",
+      "style_note": "Relaxed, brief, and human."
+    }
+  },
+  "sequence_blueprints": [
+    {
+      "step": 1,
+      "day_offset": 0,
+      "stage": "Introduction & Hook",
+      "goal": "Introduce the core problem and spark interest in {product_name}."
+    },
+    {
+      "step": 2,
+      "day_offset": 2,
+      "stage": "Value & Benefits",
+      "goal": "Highlight how {product_name} solves {keyword} challenges."
+    },
+    {
+      "step": 3,
+      "day_offset": 4,
+      "stage": "Social Proof & Use Case",
+      "goal": "Show practical impact for {audience_label} teams."
+    },
+    {
+      "step": 4,
+      "day_offset": 6,
+      "stage": "Offer & Incentive",
+      "goal": "Present the main offer and encourage a concrete next step."
+    },
+    {
+      "step": 5,
+      "day_offset": 9,
+      "stage": "Final Reminder",
+      "goal": "Deliver a polite closing reminder before the campaign wraps up."
+    }
+  ]
+}

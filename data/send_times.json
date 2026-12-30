@@ -1,0 +1,42 @@
+{
+  "audience_types": {
+    "B2B": {
+      "best_days": ["Tuesday", "Wednesday", "Thursday"],
+      "best_windows": ["09:00 - 11:00", "13:30 - 15:00"],
+      "avoid": "Monday early morning & Friday late afternoon",
+      "rationale": "Professionals clear Monday backlogs first and check work email most actively mid-week."
+    },
+    "B2C": {
+      "best_days": ["Tuesday", "Thursday", "Saturday"],
+      "best_windows": ["10:00 - 12:00", "18:00 - 20:00"],
+      "avoid": "Late night (after 22:00)",
+      "rationale": "Consumers engage during mid-morning breaks and evening leisure hours."
+    },
+    "E-commerce": {
+      "best_days": ["Thursday", "Friday", "Sunday"],
+      "best_windows": ["10:00 - 12:00", "19:00 - 21:00"],
+      "avoid": "Tuesday very early morning",
+      "rationale": "Shoppers browse promotions ahead of the weekend and during evening downtime."
+    },
+    "SaaS": {
+      "best_days": ["Tuesday", "Wednesday", "Thursday"],
+      "best_windows": ["09:30 - 11:30", "14:00 - 16:00"],
+      "avoid": "Weekends for product onboarding",
+      "rationale": "Product and engineering buyers evaluate tools during core work hours."
+    },
+    "Education": {
+      "best_days": ["Monday", "Wednesday", "Sunday"],
+      "best_windows": ["08:30 - 10:30", "17:00 - 19:00"],
+      "avoid": "Friday evenings",
+      "rationale": "Students and educators plan schedules at the start of the week and Sunday evenings."
+    }
+  },
+  "campaign_adjustments": {
+    "Product Launch": "Aim for Tuesday or Wednesday morning for maximum announcement visibility.",
+    "Newsletter": "Maintain a consistent weekly slot (e.g., Wednesday 09:30) to build reader habit.",
+    "Promotion": "Send 24-48 hours before weekend or deadline peaks so recipients have time to act.",
+    "Follow-up": "Send 2-3 business days after the initial touchpoint during mid-morning hours.",
+    "Re-engagement": "Test an early-evening or Thursday slot to stand out from crowded morning inboxes.",
+    "Welcome": "Trigger immediately upon signup (or within the first hour) while interest is highest."
+  }
+}
