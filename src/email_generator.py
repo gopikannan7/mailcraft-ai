@@ -61,28 +61,40 @@ _ACTION_VERBS = frozenset({
 })
 
 
+# Determiners, quantifiers, and connectors excluded from extracted topic phrases
+_TOPIC_STOP_WORDS = frozenset({
+    "all", "and", "any", "best", "every", "first", "for", "from", "into",
+    "last", "many", "more", "most", "new", "one", "our", "per", "some",
+    "that", "the", "their", "this", "three", "two", "via", "with", "your",
+})
+
+
 def _extract_topic_phrase(description: str) -> str:
     """
     Extract a grammatically natural noun/topic phrase from the campaign description.
 
-    Avoids inserting isolated verbs (e.g. 'automate') into slots like 'focused on {keyword}'.
+    Uses a sliding window over words (including hyphenated terms) and skips
+    isolated action verbs and generic quantifiers like 'one'.
     """
     clean = sanitize_text(description)
     if not clean:
         return "your key workflows"
 
-    # Prefer a clean 2-word noun-like phrase (e.g. 'customer follow-ups', 'pipeline notes')
-    phrase_matches = re.findall(r"\b([a-z]{3,}(?:\s+[a-z]{3,}(?:-[a-z]+)?))\b", clean.lower())
-    for phrase in phrase_matches:
-        words = phrase.split()
-        if len(words) == 2 and words[0] not in _ACTION_VERBS and words[1] not in _ACTION_VERBS:
-            if not any(w in ("and", "the", "for", "with", "into", "from", "your", "this", "that") for w in words):
-                return phrase
+    tokens = re.findall(r"[a-z]{3,}(?:-[a-z]+)?", clean.lower())
+    for idx in range(len(tokens) - 1):
+        w1, w2 = tokens[idx], tokens[idx + 1]
+        if (
+            w1 not in _ACTION_VERBS
+            and w2 not in _ACTION_VERBS
+            and w1 not in _TOPIC_STOP_WORDS
+            and w2 not in _TOPIC_STOP_WORDS
+        ):
+            return f"{w1} {w2}"
 
-    # Fall back to single non-verb keywords from the NLP engine
-    keywords = extract_keywords(clean, top_n=6)
+    # Fall back to single non-verb, non-quantifier keywords from the NLP engine
+    keywords = extract_keywords(clean, top_n=8)
     for kw in keywords:
-        if kw not in _ACTION_VERBS:
+        if kw not in _ACTION_VERBS and kw not in _TOPIC_STOP_WORDS:
             return kw
 
     return "your key workflows"

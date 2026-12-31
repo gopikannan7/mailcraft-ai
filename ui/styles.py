@@ -6,88 +6,46 @@ from typing import Any
 
 import streamlit as st
 
+from ui.theme import build_theme_css, get_brand_logo_img, get_theme_tokens
+
+
+def get_active_theme() -> dict[str, str]:
+    """Resolve the active theme tokens from Streamlit session state."""
+    mode = st.session_state.get("theme_mode", "Light")
+    accent = st.session_state.get("accent_color", "Indigo")
+    return get_theme_tokens(theme_mode=mode, accent_name=accent)
+
 
 def inject_custom_css() -> None:
-    """Apply clean SaaS-style typography, spacing, and card styling."""
-    st.markdown(
-        """
-        <style>
-        .main-header {
-            padding: 0.75rem 0 1rem 0;
-            border-bottom: 1px solid #e5e7eb;
-            margin-bottom: 1.25rem;
-        }
-        .main-title {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0;
-            line-height: 1.2;
-        }
-        .main-subtitle {
-            font-size: 1rem;
-            color: #475569;
-            margin: 0.25rem 0 0 0;
-        }
-        .email-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 1.25rem 1.5rem;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-            margin-bottom: 1rem;
-        }
-        .email-meta {
-            border-bottom: 1px solid #f1f5f9;
-            padding-bottom: 0.75rem;
-            margin-bottom: 1rem;
-            font-size: 0.92rem;
-            color: #334155;
-        }
-        .email-subject {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: #0f172a;
-            margin-bottom: 0.25rem;
-        }
-        .email-body {
-            font-size: 0.96rem;
-            line-height: 1.6;
-            color: #1e293b;
-            white-space: pre-wrap;
-        }
-        .email-cta-box {
-            display: inline-block;
-            margin: 1rem 0;
-            padding: 0.55rem 1.1rem;
-            background-color: #2563eb;
-            color: #ffffff;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.92rem;
-            text-decoration: none;
-        }
-        .email-signature {
-            border-top: 1px solid #f1f5f9;
-            padding-top: 0.75rem;
-            margin-top: 0.5rem;
-            font-size: 0.9rem;
-            color: #475569;
-            white-space: pre-wrap;
-        }
-        .badge {
-            display: inline-block;
-            padding: 0.2rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .badge-low { background-color: #dcfce7; color: #166534; }
-        .badge-medium { background-color: #fef9c3; color: #854d0e; }
-        .badge-high { background-color: #fee2e2; color: #991b1b; }
-        </style>
-        """,
-        unsafe_allow_html=True,
+    """Apply Light/Dark SaaS theme CSS from current session preferences."""
+    tokens = get_active_theme()
+    compact = bool(st.session_state.get("compact_layout", False))
+    st.markdown(build_theme_css(tokens, compact=compact), unsafe_allow_html=True)
+
+
+def render_brand_header(subtitle: str = "Intelligent Email Marketing Assistant") -> None:
+    """Render the MailCraft AI SVG logo and header bar."""
+    tokens = get_active_theme()
+    logo_svg = get_brand_logo_img(size=38, accent_color=tokens["accent"])
+    mode_label = html.escape(tokens["mode"])
+    st.html(
+        f'<div class="mc-header">'
+        f'<div class="mc-brand">{logo_svg}'
+        f'<div><h1 class="mc-title">MailCraft AI</h1>'
+        f'<p class="mc-subtitle">{html.escape(subtitle)} • Template-based NLP Engine</p></div>'
+        f"</div>"
+        f'<span class="badge badge-accent">{mode_label} Mode</span>'
+        f"</div>"
+    )
+
+
+def render_empty_state(title: str, message: str) -> None:
+    """Render a clean, consistent empty-state card."""
+    st.html(
+        '<div class="mc-empty-state">'
+        f'<div style="font-size:1.05rem;font-weight:600;margin-bottom:0.35rem;">{html.escape(title)}</div>'
+        f'<div style="font-size:0.9rem;">{html.escape(message)}</div>'
+        "</div>"
     )
 
 
@@ -111,7 +69,11 @@ def format_email_download_text(email_data: dict[str, Any]) -> str:
         f"Subject: {email_data.get('subject', '')}",
         str(email_data.get("greeting", "")),
         str(email_data.get("body", "")),
-        str(email_data.get("cta", {}).get("formatted", "") if isinstance(email_data.get("cta"), dict) else email_data.get("cta", "")),
+        str(
+            email_data.get("cta", {}).get("formatted", "")
+            if isinstance(email_data.get("cta"), dict)
+            else email_data.get("cta", "")
+        ),
         str(email_data.get("signature", "")),
     ]
     return "\n\n".join(part for part in parts if part)
@@ -159,7 +121,7 @@ def render_email_preview(email_data: dict[str, Any], recipient_label: str = "") 
     )
     cta_html = (
         f'<div class="email-cta-box">{cta_label}</div>'
-        + (f' <span style="font-size:0.82rem;color:#64748b;">({cta_url})</span>' if cta_url else "")
+        + (f' <span style="font-size:0.82rem;opacity:0.75;">({cta_url})</span>' if cta_url else "")
         if cta_label
         else ""
     )

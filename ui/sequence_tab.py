@@ -52,7 +52,7 @@ def render_sequences() -> None:
             cta_url = st.text_input("Website or CTA URL (Optional)", placeholder="https://example.com/start")
 
         save_to_history = st.checkbox("Save sequence emails to History", value=False)
-        submitted = st.form_submit_button("Generate Sequence", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Generate Sequence", type="primary", width="stretch")
 
     if submitted:
         payload = {
@@ -88,7 +88,7 @@ def render_sequences() -> None:
             data=format_sequence_download_text(seq_result),
             file_name="mailcraft_sequence.txt",
             mime="text/plain",
-            use_container_width=True,
+            width="stretch",
         )
     with dcol2:
         st.download_button(
@@ -96,7 +96,7 @@ def render_sequences() -> None:
             data=format_json_download(seq_result),
             file_name="mailcraft_sequence.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
         )
 
     for email_item in seq_result.get("emails", []):

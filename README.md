@@ -1,201 +1,116 @@
-# MailCraft AI — AI Email Marketing Assistant
+# MailCraft AI — Intelligent Email Marketing & Smart Mail Platform
 
 **Project ID:** `AI-CM-003`  
-**Version:** `1.0.0`
+**Version:** `2.0.0` (Complete SaaS Redesign & Feature Enhancement)
 
-MailCraft AI is a modular Python and Streamlit web application for drafting, analyzing, and organizing marketing emails offline. It uses **template-based NLP generation** (powered by NLTK and structured JSON datasets) and **heuristic scoring** to help marketers write clearer, lower-spam-risk campaigns without external LLM APIs or automated email sending.
+**MailCraft AI** is a modular Python and Streamlit SaaS platform for email marketing drafting, campaign management, explainable email classification, and visual analytics. It operates offline using **template-based NLP generation** (NLTK + structured JSON), **Plotly** interactive charts, **Pandas** analytics, and **PBKDF2-HMAC-SHA256** local authentication—with optional environment-variable LLM configuration and automatic fallback.
 
 ---
 
 ## Problem Statement
 
-Early-stage teams, students, and small businesses often struggle to draft consistent marketing emails that balance personalization, clear calls to action (CTAs), tone consistency, and low spam-trigger risk. Existing tools frequently require paid LLM APIs, complex databases, or risky automated sending integrations.
+Students, startups, and marketing teams often need a unified workspace to draft campaigns, test subject/body variants, check spam risk, organize messages, and review quality trends without relying on paid LLM APIs, external databases, or risky automated email sending.
 
 ## Objectives
 
-- Build an offline, beginner-readable, modular Python application for email marketing drafting.
-- Use NLTK for text preprocessing, keyword/topic extraction, readability metrics, and sentiment support.
-- Use JSON files (instead of a database) for templates, spam rules, send-time guidance, and campaign history.
-- Provide a clean Streamlit interface for single-email drafting, A/B testing, multi-email sequences, spam checking, and Pandas-based analytics.
-- Ensure every core module is covered by automated unit tests.
+- Deliver a modern SaaS experience with a custom SVG brand identity, **Light & Dark modes**, and responsive layout.
+- Provide a formal Welcome Landing Page, local Authentication (salted PBKDF2 hashing), Demo Workspace, and User Profiles.
+- Build an interactive 10-KPI, 12-chart Plotly Dashboard with AI Insights from real stored data.
+- Provide a local Gmail-inspired **Smart Mail Workspace** with explainable email classification and phishing warnings.
+- Offer an **Advanced AI Assistant** (generate, rewrite, summarize, reply, campaign strategist, quality analyzer) with modular LLM/NLP fallback.
+- Support a **Professional Email Composer** (10-template gallery, undo/redo, HTML/TXT export), **Campaign Management CRUD**, **Smart Automation**, **Analytics Centre**, and **Settings**.
 
 ---
 
-## Features
+## Implemented vs. Planned Features
 
-### Core Features
-1. **Subject Line Generation:** Multiple campaign-, audience-, and tone-aware subject options.
-2. **Email Body Generation:** Coherent, template-based NLP copy tailored to product benefits and offers.
-3. **Personalized Greetings:** Recipient name and company personalization with safe audience fallbacks.
-4. **CTA Generation:** Campaign-aligned calls to action with optional destination URLs.
-5. **Email Signature Generation:** Structured signatures that handle missing optional fields gracefully.
-6. **Spam Word Detection:** Categorized trigger-word scanning, formatting checks (`!`, ALL-CAPS, URL count), and safer alternatives.
+### Implemented (Verified)
+- **Brand & Theme System:** Custom SVG logo, Light & Dark modes, 4 accent palettes, compact card toggle.
+- **Onboarding & Auth:** Landing page, registration/login (`PBKDF2-HMAC-SHA256` with 16-byte random salt), clearly labelled Demo Workspace, User Profile, and honest offline password-reset status.
+- **10-KPI, 12-Chart Plotly Dashboard:** Real-data charts + AI Insights + optional clearly labelled `[Sample]` demo dataset.
+- **Smart Mail Workspace (Local):** 11 folders (`Compose`..`All Mail`), custom labels, filters, bulk actions, explainable classification (`Primary`, `Promotions`, `Social`, `Updates`, `Spam`, `Potential Phishing`, `Important`, `Low Priority`).
+- **Advanced AI Assistant:** 8 writing styles, 10 rewrite actions with diff, email summarization, 5-style reply drafts, campaign strategist, quality analyzer, and env-var LLM detection with offline NLP fallback.
+- **Professional Composer & Campaign Management:** 10-category template gallery, formatting toolbar, undo/redo, `.txt`/`.html` export, and full Campaign CRUD with statuses & activity logs.
+- **Core Marketing Tools:** Email Generator, A/B Testing, 2–5 step Multi-Email Sequences, Spam Checker, Send-Time Advisor, Filterable Analytics Centre (CSV/JSON export), Smart Automation rules, Settings, and History.
 
-### Advanced Features
-1. **A/B Testing:** Side-by-side Variant A (direct opening) and Variant B (question hook) comparison with heuristic scores.
-2. **Multi-Email Campaign Sequences:** 2–5 step drip sequences (Welcome, Promotional, Follow-up, Re-engagement) with suggested delays and purposes.
-3. **Tone Customization:** Supports `Professional`, `Friendly`, `Persuasive`, `Informative`, `Enthusiastic`, `Urgent`, and `Casual`.
-4. **Heuristic Engagement Estimation:** Explainable 0–100 score across subject length, personalization, CTA, readability, body length, and spam penalty.
-5. **Best Send-Time Suggestions:** Audience- and campaign-based day/time-window guidance across supported timezones.
-6. **History & Analytics:** JSON-backed history with Pandas aggregations, charts, and `.txt`/`.json` downloads.
+### Planned / Future Enhancements
+- Live OAuth Gmail/IMAP mailbox sync (not connected in this offline version).
+- External SMTP/ESP email delivery and live open/click-rate tracking.
+- SQLite migration if multi-thousand-record concurrency is required.
 
 ---
 
 ## Technology Stack
 
-- **Language:** Python 3.12
-- **NLP:** NLTK (`punkt`, `punkt_tab`, `stopwords`, `vader_lexicon` with regex/lexicon fallbacks)
-- **Data Handling:** Pandas
-- **Storage:** Local JSON files (`data/*.json`) with atomic writes and corruption backup recovery
-- **Web Interface:** Streamlit
-- **Testing:** Python `unittest` / `pytest`
+- **Language:** Python 3.12.10
+- **Web UI:** Streamlit `1.69.0`
+- **Charts:** Plotly `7.3.0`
+- **NLP:** NLTK `3.10.4` (`punkt`, `punkt_tab`, `stopwords`, `vader_lexicon` with offline fallbacks)
+- **Data Handling:** Pandas `3.1.2`
+- **Security & Storage:** `hashlib.pbkdf2_hmac` + atomic local JSON (`data/*.json`)
+- **Testing:** `unittest` / `pytest`
 
 ---
 
-## Project Architecture
+## Installation & Launch
 
-1. **Presentation Layer (`app.py`, `ui/`):** Streamlit multipage UI, custom SaaS styling, `st.html()` email preview cards, and `st.session_state` persistence.
-2. **Application Layer (`src/email_generator.py`, `src/analytics.py`):** Email assembly, A/B variant generation, drip sequences, and Pandas campaign summaries.
-3. **NLP & Scoring Layer (`src/nlp_engine.py`, `src/spam_detector.py`, `src/engagement_estimator.py`, `src/send_time_advisor.py`):** Tokenization, keyword extraction, spam-risk scoring, heuristic engagement estimation, and send-time lookup.
-4. **Data & Validation Layer (`src/config.py`, `src/validators.py`, `src/storage.py`, `data/*.json`):** Input sanitization, validation, and atomic JSON persistence.
-
----
-
-## Folder Structure
-
-```text
-ai-email-marketing-assistant/
-├── app.py                        # Streamlit entry point (MailCraft AI)
-├── requirements.txt              # Python dependencies
-├── README.md                     # Project documentation
-├── PROJECT_REPORT.md             # Internship project report
-├── .gitignore                    # Git exclusion rules
-├── data/
-│   ├── templates.json            # Email & sequence templates
-│   ├── spam_words.json           # Categorized spam triggers & replacements
-│   ├── send_times.json           # Audience & campaign send-time rules
-│   └── history.json              # Saved campaign history
-├── docs/
-│   └── screenshots/              # Rendered UI screenshots
-├── src/
-│   ├── config.py                 # Constants, paths, supported options
-│   ├── validators.py             # Input validation & sanitization
-│   ├── storage.py                # Safe JSON I/O & corruption recovery
-│   ├── nlp_engine.py             # NLTK preprocessing, keywords, readability
-│   ├── spam_detector.py          # Spam word & formatting risk detector
-│   ├── engagement_estimator.py   # Explainable heuristic engagement scorer
-│   ├── send_time_advisor.py      # Send-time recommendation engine
-│   ├── email_generator.py        # Single email, A/B, and sequence engine
-│   └── analytics.py              # Pandas-based campaign analytics
-├── ui/
-│   ├── styles.py                 # CSS, HTML preview card, download helpers
-│   ├── dashboard_tab.py          # Workspace Dashboard view
-│   ├── generator_tab.py          # Email Generator view
-│   ├── ab_testing_tab.py         # A/B Testing Studio view
-│   ├── sequence_tab.py           # Multi-Email Sequences view
-│   ├── spam_checker_tab.py       # Spam Checker view
-│   ├── analytics_tab.py          # Campaign Analytics view
-│   └── history_tab.py            # History viewer & clearing controls
-└── tests/
-    ├── test_validators.py
-    ├── test_storage.py
-    ├── test_nlp_engine.py
-    ├── test_spam_detector.py
-    ├── test_engagement_estimator.py
-    ├── test_send_time_advisor.py
-    ├── test_email_generator.py
-    ├── test_analytics.py
-    └── test_ui_helpers.py
-```
-
----
-
-## Installation & Setup
-
-1. **Clone or open the project directory:**
-   ```bash
-   cd ai-email-marketing-assistant
-   ```
-2. **Create and activate a virtual environment (recommended):**
-   ```bash
-   python -m venv .venv
-   # Windows PowerShell:
-   .\.venv\Scripts\Activate.ps1
-   ```
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. **Download NLTK corpora (optional; the app also includes offline fallbacks):**
-   ```bash
-   python -c "import nltk; [nltk.download(p) for p in ('punkt', 'punkt_tab', 'stopwords', 'vader_lexicon')]"
-   ```
-
----
-
-## Launching the Application
-
-```bash
+```powershell
+cd ai-email-marketing-assistant
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 python -m streamlit run app.py
 ```
-Then open `http://localhost:8501` in your browser.
 
----
+Open `http://localhost:8501` in your browser.
 
-## Example Usage
+## Configuration
 
-```python
-from src.email_generator import generate_email
+MailCraft AI runs offline out of the box using the **Template-based NLP Engine**.  
+If you optionally want to configure backend environment variables for external LLM providers, copy `.env.example` to `.env` (never commit `.env`):
 
-result = generate_email({
-    "product_name": "PulseCRM",
-    "description": "Automate customer follow-ups and organize pipeline notes in one workspace.",
-    "campaign_type": "Welcome email",
-    "tone": "Friendly",
-    "audience_type": "B2B",
-    "recipient_name": "Sarah",
-    "recipient_company": "Acme Corp",
-    "offer_details": "14-day guided onboarding",
-    "cta_url": "https://pulsecrm.example.com/start",
-})
-
-print(result["complete_email"])
-print("Spam Risk:", result["spam_analysis"]["risk_level"])
-print("Heuristic Engagement:", result["engagement_estimate"]["score"])
+```powershell
+Copy-Item .env.example .env
 ```
 
 ---
 
-## Running Tests
+## AI Implementation
 
-```bash
+MailCraft AI uses a **modular AI engine** (`src/ai_assistant.py`):
+- Checks `OPENAI_API_KEY` or `GEMINI_API_KEY` only in backend environment variables (never exposed in UI or committed to Git).
+- When keys are absent (default offline mode), automatically uses the **Template-based NLP Engine** (`NLTK` + `templates.json` + rule-based scoring) and clearly displays this status in the UI.
+- Engagement and spam scores are **heuristic estimates**, not real-world campaign predictions.
+
+---
+
+## Testing
+
+```powershell
 python -m unittest discover -s tests -v
 ```
+- **60 automated unit & regression tests** covering auth, classification, AI assistant, campaign CRUD, automation, NLP, spam detection, engagement estimation, send-time advisor, storage recovery, validators, analytics, and UI helpers (**60 passed, 0 failed**).
 
 ---
 
 ## Screenshots
 
-| View | Screenshot |
+| Section | Screenshot |
 | :--- | :--- |
-| **Workspace Dashboard** | ![Dashboard](docs/screenshots/01_dashboard.png) |
-| **Email Generator** | ![Email Generator](docs/screenshots/02_email_generator.png) |
-| **A/B Testing Studio** | ![A/B Testing](docs/screenshots/03_ab_testing.png) |
-| **Multi-Email Sequences** | ![Multi-Email Sequences](docs/screenshots/04_multi_email_sequences.png) |
-| **Spam Checker** | ![Spam Checker](docs/screenshots/05_spam_checker.png) |
-| **Campaign Analytics** | ![Campaign Analytics](docs/screenshots/06_campaign_analytics.png) |
-| **Generation History** | ![History](docs/screenshots/07_history.png) |
+| **Landing Page** | ![Landing Page](docs/screenshots/08_landing_page.png) |
+| **Plotly Dashboard (Light)** | ![Dashboard Light](docs/screenshots/09_dashboard_plotly_light.png) |
+| **Plotly Dashboard (Dark)** | ![Dashboard Dark](docs/screenshots/10_dashboard_plotly_dark.png) |
+| **Smart Mail Workspace** | ![Smart Mail](docs/screenshots/11_smart_mail_workspace.png) |
+| **AI Assistant** | ![AI Assistant](docs/screenshots/12_ai_assistant.png) |
+| **Email Composer** | ![Email Composer](docs/screenshots/13_email_composer.png) |
+| **Campaigns** | ![Campaigns](docs/screenshots/14_campaigns.png) |
+| **Automation** | ![Automation](docs/screenshots/15_automation.png) |
+| **Settings (AI Status)** | ![Settings](docs/screenshots/16_settings_ai.png) |
 
 ---
 
 ## Limitations
 
-- **Template-Based NLP Generation:** Emails are assembled deterministically from JSON templates and NLTK keyword extraction; no generative LLM or GPT model is used.
-- **Heuristic Estimates Only:** Engagement scores and spam-risk scores are rule-based drafting aids, not predictions of real-world open rates, click-through rates, or inbox deliverability.
-- **No Automated Sending:** MailCraft AI is a drafting and analysis tool and does not send emails to real recipients.
-
-## Future Enhancements
-
-- Optional integration with an external LLM API behind a user-configured key for free-form rewriting.
-- Custom user-editable template sets directly inside the Streamlit UI.
-- Export to HTML email templates with responsive inline styling.
+- Template-based NLP generation is used by default rather than an LLM.
+- No external email provider or Gmail OAuth connection is active; no real emails are sent.
+- Heuristic engagement/spam scores are drafting guidance only.

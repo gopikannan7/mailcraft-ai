@@ -1,85 +1,35 @@
-# Internship Project Report: MailCraft AI — AI Email Marketing Assistant
+# Internship Project Report: MailCraft AI — Complete SaaS Platform
 
 **Project ID:** AI-CM-003  
-**Application Name:** MailCraft AI  
-**Subtitle:** Intelligent Email Marketing Assistant  
-**Technology Stack:** Python 3.12, NLTK, Pandas, JSON, Streamlit  
+**Application Name:** MailCraft AI — Intelligent Email Marketing Assistant  
+**Version:** 2.0.0  
+**Technology Stack:** Python 3.12.10, Streamlit, Plotly, NLTK, Pandas, JSON  
 
 ---
 
 ## 1. Introduction
 
-Email marketing remains one of the highest-return digital communication channels, yet crafting effective campaigns requires balancing subject-line clarity, personalization, tone, call-to-action (CTA) focus, and spam-filter safety. **MailCraft AI (`AI-CM-003`)** is a self-contained Python web application built to assist marketers in drafting, evaluating, and organizing email campaigns in a structured, offline environment.
+**MailCraft AI (`AI-CM-003`)** is an intelligent email marketing and local email management platform built in Python. Starting from a 7-page template-based NLP drafting tool, the platform was redesigned into a full multi-user SaaS application featuring Light/Dark theming, local authentication, a 12-chart Plotly dashboard, a Gmail-inspired Smart Mail Workspace, an AI Email Assistant, a rich Email Composer, Campaign Management CRUD, Smart Automation, and Settings.
 
-## 2. Problem Statement
+## 2. Problem Statement & Objectives
 
-Creating high-quality marketing emails manually is time-consuming, while many commercial tools depend on paid cloud APIs, complex database infrastructure, or automated mailers that pose risks during experimentation. There is a need for an accessible, modular, and testable drafting assistant that provides structured copy generation, spam-risk feedback, and campaign analytics using lightweight local storage.
+Marketing teams and students need an integrated, safe, offline-capable environment to draft campaigns, evaluate spam risk, organize messages, and track quality trends without paying for cloud LLM APIs or risking accidental live email blasts. Our objective was to deliver a commercial-grade SaaS UI/UX backed by modular, testable Python code and transparent heuristic scoring.
 
-## 3. Objectives
+## 3. System Architecture & Modules
 
-- Design a clean, modular Python architecture separating UI, generation, NLP/scoring, and JSON persistence.
-- Implement **template-based NLP** email generation supporting multiple campaign types, tones, personalized greetings, CTAs, and signatures.
-- Provide A/B variant generation and 2–5 step multi-email drip sequences.
-- Build a transparent spam-word detector, heuristic engagement estimator, and audience-based send-time advisor.
-- Persist generation history in JSON and analyze drafting metrics with Pandas.
-- Deliver a modern SaaS-style Streamlit web interface verified by automated unit tests and end-to-end browser checks.
+- **Design System (`ui/theme.py`, `ui/styles.py`):** Custom base64-SVG brand logo, Light/Dark mode tokens, 4 accent palettes, responsive CSS, and `st.html()` email previews.
+- **Authentication & Profiles (`src/auth.py`, `ui/landing_page.py`, `ui/login_page.py`):** Salted `PBKDF2-HMAC-SHA256` password hashing (`260,000` iterations), registration, login, Demo Workspace, per-user isolated JSON storage, and profile preferences.
+- **Dashboard & Analytics (`src/analytics.py`, `ui/dashboard_tab.py`, `ui/analytics_tab.py`):** 10 KPI cards, 12 interactive Plotly charts, AI Insights, filterable analytics, CSV/JSON export, and a clearly labelled `[Sample]` demo dataset option.
+- **Smart Mail Workspace (`src/classification_engine.py`, `ui/inbox_tab.py`):** 11 local folders, custom labels, bulk actions, and explainable classification (`Primary`, `Promotions`, `Social`, `Updates`, `Spam`, `Potential Phishing`, `Important`, `Low Priority`).
+- **AI Assistant (`src/ai_assistant.py`, `ui/ai_assistant_tab.py`):** 6-tab assistant (8 writing styles, 10 rewrite actions, summarization, reply drafting, campaign strategist, quality analyzer) with env-var LLM detection and offline NLP fallback.
+- **Composer, Campaigns & Automation (`src/campaign_manager.py`, `src/notification_service.py`, `ui/composer_tab.py`, `ui/campaign_tab.py`, `ui/automation_tab.py`, `ui/settings_tab.py`):** 10-template gallery, undo/redo composer, Campaign CRUD, local automation rules/alerts, and 5-tab Settings.
 
-## 4. Technologies Used
+## 4. Testing & Verification Results
 
-- **Python 3.12.10:** Core programming language.
-- **NLTK:** Tokenization, stopword filtering, sentence splitting, and VADER sentiment support (with graceful regex/lexicon fallbacks).
-- **Pandas:** DataFrame construction and aggregate campaign analytics.
-- **JSON:** Local storage for templates, spam triggers, send-time benchmarks, and history (`data/*.json`).
-- **Streamlit:** Interactive web interface with sidebar navigation, `st.html()` email previews, charts, and file downloads.
-- **unittest:** Automated unit and regression testing across all modules.
+- **Automated Unit & Regression Tests:** `python -m unittest discover -s tests -v` — **60 passed, 0 failed** across 13 test files.
+- **Live Browser Verification (`http://localhost:8501`):** Verified Landing Page, Login/Demo Workspace, Profile, Light & Dark modes, 10 KPIs + 12 Plotly charts, Smart Mail Workspace, AI Assistant, Email Composer, Campaigns, Automation, Settings (fixed a `StreamlitDuplicateElementKey` on `theme_mode`), Analytics, and History with **0 Streamlit exceptions**.
 
-## 5. System Modules
+## 5. Limitations & Conclusion
 
-1. **Foundation & Data Layer (`src/config.py`, `src/validators.py`, `src/storage.py`):** Centralizes configuration, validates and sanitizes all user inputs, and performs atomic JSON reads/writes with automatic backup recovery for corrupted files.
-2. **NLP & Scoring Layer (`src/nlp_engine.py`, `src/spam_detector.py`, `src/engagement_estimator.py`, `src/send_time_advisor.py`):** Extracts grammatical topic phrases, measures readability, detects categorized spam triggers with safer replacements, computes explainable 0–100 heuristic engagement scores, and recommends send windows by audience and campaign type.
-3. **Generation & Analytics Layer (`src/email_generator.py`, `src/analytics.py`):** Generates single emails, side-by-side A/B variants, and multi-email sequences; summarizes saved campaigns using Pandas without fabricating real-world open or click rates.
-4. **Presentation Layer (`app.py`, `ui/*.py`):** Provides seven interactive views: Dashboard, Email Generator, A/B Testing, Multi-Email Sequences, Spam Checker, Campaign Analytics, and History.
-
-## 6. Implementation Summary
-
-The project was delivered in five structured phases:
-- **Phase 1:** Created the folder layout, configuration, input validators, atomic JSON storage, and initial datasets.
-- **Phase 2:** Implemented the NLTK engine (including zipped `vader_lexicon` detection), spam detector, heuristic engagement estimator, and send-time advisor.
-- **Phase 3:** Built the email, A/B variant, and sequence generator plus Pandas analytics, followed by a quality review fixing verb-keyword phrasing and smoothing subject-line scoring thresholds.
-- **Phase 4:** Developed the MailCraft AI Streamlit interface with `st.session_state` persistence, `.txt`/`.json` downloads, and `st.html()` email preview cards.
-- **Phase 5:** Completed final code review, `.gitignore` configuration, end-to-end screenshot verification, and documentation.
-
-## 7. Testing Results
-
-All unit and regression tests were executed using Python 3.12.10:
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-- **Total Tests Executed:** 43
-- **Passed:** 43
-- **Failed:** 0
-- **Coverage:** Input validation, JSON corruption recovery, NLTK fallback & VADER resource detection, spam detection, heuristic engagement scoring, send-time fallback logic, all 5 campaign types & tones, A/B variants, multi-email sequences, Pandas analytics, and UI download/badge helpers.
-
-In addition, all seven Streamlit views were launched and verified live at `http://localhost:8501` with zero runtime exceptions.
-
-## 8. Screenshots
-
-Actual application screenshots are stored in `docs/screenshots/`:
-- `01_dashboard.png` — Workspace Dashboard KPIs and charts
-- `02_email_generator.png` — Email Generator form, preview card, and insights
-- `03_ab_testing.png` — Side-by-side Variant A and Variant B comparison
-- `04_multi_email_sequences.png` — 3-step drip sequence with delays and purposes
-- `05_spam_checker.png` — High-risk spam detection and safer alternatives
-- `06_campaign_analytics.png` — Pandas-powered campaign metrics and charts
-- `07_history.png` — Saved generation history and clear confirmation
-
-## 9. Limitations & Future Scope
-
-- **Limitations:** Content generation relies on deterministic JSON templates and NLTK keyword extraction rather than a large language model (LLM). Engagement and spam scores are heuristic drafting estimates, not live deliverability predictions, and no actual emails are sent.
-- **Future Scope:** Adding optional user-supplied LLM rewriting, in-app template editing, and responsive HTML email export.
-
-## 10. Conclusion
-
-MailCraft AI (`AI-CM-003`) fulfills all required and advanced project specifications using clean, beginner-friendly, modular Python code. With 43 passing automated tests and a verified Streamlit interface, the system provides a reliable foundation for offline email marketing drafting and analysis.
+- **Limitations:** Default generation is template-based NLP (not an LLM); engagement and spam scores are heuristic estimates; no external Gmail OAuth or SMTP sending is performed.
+- **Conclusion:** MailCraft AI (`AI-CM-003`) delivers a polished, modular, and thoroughly tested SaaS email marketing platform ready for demonstration and evaluation.

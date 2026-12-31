@@ -6,6 +6,10 @@ from src.analytics import (
     analyze_campaigns,
     build_campaigns_dataframe,
     compare_ab_variants_analytics,
+    compute_dashboard_kpis,
+    create_sample_demo_dataset,
+    generate_smart_insights,
+    prepare_dashboard_chart_data,
 )
 from src.email_generator import generate_ab_variants, generate_email, generate_sequence
 
@@ -61,6 +65,27 @@ class TestAnalytics(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             compare_ab_variants_analytics({})
+
+    def test_dashboard_kpis_insights_and_chart_data(self) -> None:
+        empty_kpis = compute_dashboard_kpis([])
+        self.assertEqual(empty_kpis["total_emails_drafted"], 0)
+
+        samples = create_sample_demo_dataset()
+        self.assertEqual(len(samples), 10)
+        self.assertTrue(all(s["is_sample"] for s in samples))
+
+        kpis = compute_dashboard_kpis(samples)
+        self.assertEqual(kpis["total_emails_drafted"], 10)
+        self.assertGreater(kpis["total_ab_tests"], 0)
+        self.assertGreater(kpis["saved_sequences"], 0)
+
+        insights = generate_smart_insights(samples)
+        self.assertGreater(len(insights), 0)
+
+        charts = prepare_dashboard_chart_data(samples)
+        self.assertFalse(charts["empty"])
+        self.assertFalse(charts["by_type"].empty)
+        self.assertFalse(charts["top_kw"].empty)
 
 
 if __name__ == "__main__":

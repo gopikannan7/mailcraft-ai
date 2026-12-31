@@ -24,7 +24,7 @@ def render_spam_checker() -> None:
             height=180,
             placeholder="Paste your email body here...",
         )
-        submitted = st.form_submit_button("Analyze Spam Risk", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Analyze Spam Risk", type="primary", width="stretch")
 
     if submitted:
         if not subject_input.strip() and not body_input.strip():
@@ -53,7 +53,7 @@ def render_spam_checker() -> None:
 
     if result["matched_terms"]:
         st.markdown("#### Detected Trigger Terms")
-        st.dataframe(result["matched_terms"], use_container_width=True, hide_index=True)
+        st.dataframe(result["matched_terms"], width="stretch", hide_index=True)
     else:
         st.success("No trigger words from the spam dataset were detected.")
 

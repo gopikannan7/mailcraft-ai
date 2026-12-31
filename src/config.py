@@ -15,6 +15,8 @@ TEMPLATES_FILE = DATA_DIR / "templates.json"
 SPAM_WORDS_FILE = DATA_DIR / "spam_words.json"
 SEND_TIMES_FILE = DATA_DIR / "send_times.json"
 HISTORY_FILE = DATA_DIR / "history.json"
+USERS_FILE = DATA_DIR / "users.json"
+USER_DATA_DIR = DATA_DIR / "users"
 
 # Supported campaign configuration options
 SUPPORTED_TONES = (

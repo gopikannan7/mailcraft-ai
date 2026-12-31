@@ -92,7 +92,7 @@ def render_email_generator() -> None:
         with tcol2:
             save_to_history = st.checkbox("Save to History", value=True)
 
-        submitted = st.form_submit_button("Generate Email", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Generate Email", type="primary", width="stretch")
 
     if submitted:
         payload = {
@@ -159,7 +159,7 @@ def render_email_generator() -> None:
             data=format_email_download_text(preview_data),
             file_name="mailcraft_email.txt",
             mime="text/plain",
-            use_container_width=True,
+            width="stretch",
         )
     with dcol2:
         st.download_button(
@@ -167,7 +167,7 @@ def render_email_generator() -> None:
             data=format_json_download(preview_data),
             file_name="mailcraft_email.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
         )
 
     with st.expander("Copy Plain-Text Email & Component Breakdown"):

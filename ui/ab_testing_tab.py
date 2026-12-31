@@ -36,7 +36,7 @@ def render_ab_testing() -> None:
             recipient_name = st.text_input("Recipient Name (Optional)", placeholder="e.g., Sarah")
 
         save_to_history = st.checkbox("Save both variants to History", value=False)
-        submitted = st.form_submit_button("Generate A/B Variants", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Generate A/B Variants", type="primary", width="stretch")
 
     if submitted:
         payload = {

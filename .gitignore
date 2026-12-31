@@ -10,11 +10,23 @@ venv/
 env/
 ENV/
 
-# Streamlit local secrets / config
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 .streamlit/secrets.toml
 
-# JSON backup files created during corruption recovery
+# Logs
+*.log
+
+# JSON backup files and runtime user/workspace data
 data/*.corrupted.*.bak
+data/history.json
+data/users.json
+data/users/
+data/mailbox.json
+data/campaigns.json
+data/automations.json
 
 # OS / IDE metadata
 .DS_Store

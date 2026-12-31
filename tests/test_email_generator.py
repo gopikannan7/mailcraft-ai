@@ -131,7 +131,8 @@ class TestEmailGenerator(unittest.TestCase):
         lowered_body = result["body"].lower()
         self.assertNotIn("focused on automate.", lowered_body)
         self.assertNotIn("improve automate", lowered_body)
-        self.assertIn("customer follow-ups", lowered_body)
+        self.assertNotIn("focused on one workspace.", lowered_body)
+        self.assertIn("focused on customer follow-ups.", lowered_body)
 
 
 if __name__ == "__main__":
