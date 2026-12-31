@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from src.auth import get_user_history_file
 from src.config import AUDIENCE_TYPES, SUPPORTED_TIMEZONES, SUPPORTED_TONES
 from src.email_generator import generate_email
 from src.send_time_advisor import recommend_send_time
@@ -111,7 +112,9 @@ def render_email_generator() -> None:
             "sender_email": sender_email,
         }
         try:
-            result = generate_email(payload, save_to_history=save_to_history)
+            user = st.session_state.get("current_user") or {}
+            history_file = get_user_history_file(user.get("user_id"))
+            result = generate_email(payload, save_to_history=save_to_history, history_file=history_file)
             result["send_time_recommendation"] = recommend_send_time(
                 audience_type=audience_type,
                 campaign_type=result["campaign_type"],

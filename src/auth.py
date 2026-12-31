@@ -246,7 +246,13 @@ def request_password_reset(email: str) -> dict[str, Any]:
 
 
 def get_user_history_file(user_id: str | None) -> Path:
-    """Return an isolated history.json path for a registered user, or default for demo."""
+    """Return an isolated history.json path inside data/users/ for a registered user, or default for demo."""
     if not user_id or user_id == "demo":
         return HISTORY_FILE
-    return USER_DATA_DIR / str(user_id) / "history.json"
+    safe_id = sanitize_text(user_id)
+    if not safe_id or not all(ch.isalnum() or ch in ("_", "-") for ch in safe_id):
+        raise ValidationError("Invalid user identifier.")
+    target = (USER_DATA_DIR / safe_id / "history.json").resolve()
+    if USER_DATA_DIR.resolve() not in target.parents:
+        raise ValidationError("Invalid user history path.")
+    return target

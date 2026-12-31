@@ -2,15 +2,19 @@
 
 import streamlit as st
 
+from src.auth import get_user_history_file
 from src.storage import clear_history, load_history
 
 
 def render_history() -> None:
     """Display saved campaign history, inspect details, and clear with confirmation."""
-    st.subheader("Generation History")
-    st.caption("View previously generated emails stored locally in data/history.json.")
+    user = st.session_state.get("current_user") or {}
+    history_file = get_user_history_file(user.get("user_id"))
 
-    history = load_history()
+    st.subheader("Generation History")
+    st.caption("View previously generated emails stored locally for your workspace.")
+
+    history = load_history(history_file)
 
     if not history:
         st.info("History is currently empty.")
@@ -43,6 +47,6 @@ def render_history() -> None:
     st.markdown("#### Danger Zone")
     confirm_clear = st.checkbox("I confirm I want to permanently clear all saved history.")
     if st.button("Clear All History", disabled=not confirm_clear):
-        clear_history()
+        clear_history(history_file)
         st.success("All saved campaign history has been cleared.")
         st.rerun()

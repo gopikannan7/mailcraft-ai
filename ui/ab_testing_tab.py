@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from src.auth import get_user_history_file
 from src.config import AUDIENCE_TYPES, SUPPORTED_TONES
 from src.email_generator import generate_ab_variants
 from src.validators import ValidationError
@@ -50,8 +51,10 @@ def render_ab_testing() -> None:
             "cta_url": cta_url,
         }
         try:
+            user = st.session_state.get("current_user") or {}
+            history_file = get_user_history_file(user.get("user_id"))
             st.session_state["ab_test_result"] = generate_ab_variants(
-                payload, save_to_history=save_to_history
+                payload, save_to_history=save_to_history, history_file=history_file
             )
             st.success("Generated Variant A and Variant B successfully.")
         except ValidationError as exc:

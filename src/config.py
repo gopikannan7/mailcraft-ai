@@ -5,7 +5,7 @@ from pathlib import Path
 # Project metadata
 PROJECT_TITLE = "AI Email Marketing Assistant"
 PROJECT_ID = "AI-CM-003"
-APP_VERSION = "1.0.0"
+APP_VERSION = "2.0.0"
 
 # Directory and file paths resolved relative to the repository root
 BASE_DIR = Path(__file__).resolve().parent.parent

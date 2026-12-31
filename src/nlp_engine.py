@@ -115,7 +115,7 @@ def tokenize_words(
     if NLTK_INSTALLED and word_tokenize is not None:
         try:
             tokens = word_tokenize(cleaned)
-        except LookupError:
+        except (LookupError, OSError):
             tokens = re.findall(r"[A-Za-z0-9']+", cleaned)
     else:
         tokens = re.findall(r"[A-Za-z0-9']+", cleaned)
@@ -139,7 +139,7 @@ def split_sentences(text: Any) -> list[str]:
         try:
             sentences = sent_tokenize(cleaned)
             return [s.strip() for s in sentences if s.strip()]
-        except LookupError:
+        except (LookupError, OSError):
             pass
 
     parts = re.split(r"(?<=[.!?])\s+", cleaned)
@@ -151,7 +151,7 @@ def get_stopwords() -> set[str]:
     if NLTK_INSTALLED and nltk_stopwords is not None:
         try:
             return set(nltk_stopwords.words("english"))
-        except LookupError:
+        except (LookupError, OSError):
             pass
     return set(FALLBACK_STOPWORDS)
 
@@ -202,7 +202,7 @@ def analyze_sentiment(text: Any) -> dict[str, Any]:
             else:
                 label = "Neutral"
             return {"compound": compound, "label": label, "method": "nltk_vader"}
-        except LookupError:
+        except (LookupError, OSError):
             pass
 
     return {"compound": 0.0, "label": "Neutral", "method": "fallback"}

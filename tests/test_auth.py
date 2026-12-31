@@ -16,6 +16,9 @@ from src.auth import (
     update_user_profile,
     verify_password,
 )
+from src.config import HISTORY_FILE, USER_DATA_DIR
+from src.email_generator import generate_ab_variants, generate_email, generate_sequence
+from src.storage import clear_history, load_history
 from src.validators import ValidationError
 
 
@@ -103,6 +106,59 @@ class TestAuth(unittest.TestCase):
 
         path = get_user_history_file("user123")
         self.assertIn("user123", str(path))
+
+        with self.assertRaises(ValidationError):
+            get_user_history_file("../escape")
+
+    def test_per_user_history_isolation_and_clear(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_root = Path(tmpdir)
+            user_a_file = tmp_root / "userA" / "history.json"
+            user_b_file = tmp_root / "userB" / "history.json"
+            demo_file = tmp_root / "demo_history.json"
+
+            payload_a = {
+                "product_name": "AlphaApp",
+                "description": "Manage team workflows and customer follow-ups cleanly.",
+                "campaign_type": "Welcome email",
+                "tone": "Friendly",
+                "audience_type": "B2B",
+            }
+            payload_b = {
+                "product_name": "BetaApp",
+                "description": "Track analytics dashboards and weekly digests easily.",
+                "campaign_type": "Newsletter",
+                "tone": "Professional",
+                "audience_type": "SaaS",
+            }
+
+            generate_email(payload_a, save_to_history=True, history_file=user_a_file)
+            generate_ab_variants(payload_b, save_to_history=True, history_file=user_b_file)
+            generate_sequence(
+                dict(payload_a, sequence_length=2),
+                save_to_history=True,
+                history_file=demo_file,
+            )
+
+            hist_a = load_history(user_a_file)
+            hist_b = load_history(user_b_file)
+            hist_demo = load_history(demo_file)
+
+            self.assertEqual(len(hist_a), 1)
+            self.assertEqual(hist_a[0]["product_name"], "AlphaApp")
+            self.assertEqual(len(hist_b), 2)
+            self.assertTrue(all(r["product_name"] == "BetaApp" for r in hist_b))
+            self.assertEqual(len(hist_demo), 2)
+
+            # Clearing User A must not affect User B or Demo
+            clear_history(user_a_file)
+            self.assertEqual(load_history(user_a_file), [])
+            self.assertEqual(len(load_history(user_b_file)), 2)
+            self.assertEqual(len(load_history(demo_file)), 2)
+
+            # Demo vs registered path separation
+            self.assertEqual(get_user_history_file("demo"), HISTORY_FILE)
+            self.assertEqual(get_user_history_file("acct_1").parent.parent, USER_DATA_DIR)
 
 
 if __name__ == "__main__":

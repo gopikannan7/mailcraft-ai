@@ -20,9 +20,10 @@ def render_landing_page() -> None:
         f'<h1 style="font-size:2.2rem;font-weight:800;margin:0 0 0.5rem 0;">MailCraft AI</h1>'
         f'<p style="font-size:1.15rem;font-weight:600;color:{tokens["accent"]};margin:0 0 0.85rem 0;">'
         f"Smarter Emails. Better Connections. Intelligent Campaigns.</p>"
-        f'<p style="max-width:680px;margin:0 auto;font-size:0.98rem;color:{tokens["text_muted"]};line-height:1.6;">'
-        f"An intelligent, modular email marketing workspace powered by template-based NLP, "
-        f"NLTK text analysis, spam-risk scoring, heuristic engagement estimation, and Pandas analytics."
+        f'<p style="max-width:700px;margin:0 auto;font-size:0.98rem;color:{tokens["text_muted"]};line-height:1.6;">'
+        f"A modular email marketing and local mail management SaaS platform. "
+        f"Runs offline by default using template-based NLP and NLTK, with optional external LLM configuration "
+        f"(no Gmail sync or automated email sending)."
         f"</p>"
         f"</div>"
     )
@@ -45,13 +46,25 @@ def render_landing_page() -> None:
             st.session_state["auth_view"] = "workspace"
             st.rerun()
 
-    st.markdown("### Platform Highlights")
+    st.markdown("### Platform Highlights (v2.0)")
     c1, c2, c3, c4 = st.columns(4)
     highlights = [
-        ("Smart Drafting", "Generate personalized subjects, greetings, bodies, CTAs, and signatures across 7 tones."),
-        ("A/B & Sequences", "Compare Variant A vs. Variant B and build 2–5 step drip sequences with delay guidance."),
-        ("Spam & Engagement", "Scan for spam triggers, get safer alternatives, and review explainable heuristic scores."),
-        ("Workspace Analytics", "Track drafting history in JSON with interactive Pandas metrics and CSV/JSON exports."),
+        (
+            "Smart Mail Workspace",
+            "Local inbox and 11 folders, explainable email classification, spam and potential phishing warnings, custom labels, and filters.",
+        ),
+        (
+            "Advanced AI Assistant",
+            "Email generation across 8 styles, rewriting and summarization, reply drafting, campaign strategy, and quality analysis.",
+        ),
+        (
+            "Professional Composer & Campaigns",
+            "10-category template gallery, rich formatting and TXT/HTML export, full campaign CRUD, statuses, and activity logs.",
+        ),
+        (
+            "Analytics & Smart Automation",
+            "Interactive 12-chart Plotly dashboard, filterable campaign analytics, send-time suggestions, and smart automation rules.",
+        ),
     ]
     for col, (title, desc) in zip((c1, c2, c3, c4), highlights):
         with col:
@@ -65,5 +78,5 @@ def render_landing_page() -> None:
     st.markdown("---")
     st.caption(
         f"MailCraft AI • Project ID `{PROJECT_ID}` • v{APP_VERSION} • "
-        "Offline template-based NLP engine (no real emails are sent)."
+        "Default engine: offline template-based NLP (optional LLM via env vars; no real emails sent)."
     )

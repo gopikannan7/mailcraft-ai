@@ -9,6 +9,7 @@ from src.nlp_engine import (
     analyze_sentiment,
     check_nltk_resources,
     extract_keywords,
+    get_stopwords,
     preprocess_text,
     split_sentences,
     tokenize_words,
@@ -92,6 +93,30 @@ class TestNLPEngine(unittest.TestCase):
             self.assertEqual(result["label"], "Positive")
             self.assertEqual(result["compound"], 0.72)
             self.assertEqual(result["method"], "nltk_vader")
+
+    def test_nltk_fallbacks_on_lookup_permission_and_os_errors(self) -> None:
+        for exc in (
+            LookupError("missing corpus"),
+            PermissionError(13, "Permission denied"),
+            OSError("disk read error"),
+        ):
+            mock_sw = MagicMock()
+            mock_sw.words.side_effect = exc
+            with (
+                patch.object(nlp_engine, "NLTK_INSTALLED", True),
+                patch.object(nlp_engine, "word_tokenize", side_effect=exc),
+                patch.object(nlp_engine, "sent_tokenize", side_effect=exc),
+                patch.object(nlp_engine, "nltk_stopwords", new=mock_sw),
+                patch.object(nlp_engine, "SentimentIntensityAnalyzer", side_effect=exc),
+            ):
+                tokens = tokenize_words("Launch PulseCRM today!")
+                self.assertIn("launch", tokens)
+                sentences = split_sentences("First sentence. Second sentence!")
+                self.assertEqual(len(sentences), 2)
+                sw = get_stopwords()
+                self.assertIn("the", sw)
+                sent = analyze_sentiment("Great product!")
+                self.assertEqual(sent["method"], "fallback")
 
 
 if __name__ == "__main__":

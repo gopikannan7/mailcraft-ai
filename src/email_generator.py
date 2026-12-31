@@ -1,9 +1,10 @@
 """Email, A/B variant, and multi-email sequence generation engine."""
 
+from pathlib import Path
 import re
 from typing import Any
 
-from src.config import MAX_SUBJECT_LENGTH, TEMPLATES_FILE
+from src.config import HISTORY_FILE, MAX_SUBJECT_LENGTH, TEMPLATES_FILE
 from src.engagement_estimator import estimate_engagement
 from src.nlp_engine import extract_keywords, preprocess_text
 from src.send_time_advisor import recommend_send_time
@@ -341,6 +342,7 @@ def generate_email(
     subject_index: int = 0,
     approach: str = "standard",
     save_to_history: bool = False,
+    history_file: Path | str = HISTORY_FILE,
 ) -> dict[str, Any]:
     """
     Generate a complete structured marketing email with spam, engagement, and send-time insights.
@@ -414,20 +416,23 @@ def generate_email(
     }
 
     if save_to_history:
-        append_history_entry({
-            "kind": "single_email",
-            "campaign_type": cleaned["campaign_type"],
-            "tone": cleaned["tone"],
-            "audience_type": cleaned["audience_type"],
-            "product_name": cleaned["product_name"],
-            "subject": subject,
-            "body": body,
-            "cta": cta["label"],
-            "spam_score": spam_analysis["score"],
-            "spam_risk_level": spam_analysis["risk_level"],
-            "engagement_score": engagement["score"],
-            "engagement_rating": engagement["rating"],
-        })
+        append_history_entry(
+            {
+                "kind": "single_email",
+                "campaign_type": cleaned["campaign_type"],
+                "tone": cleaned["tone"],
+                "audience_type": cleaned["audience_type"],
+                "product_name": cleaned["product_name"],
+                "subject": subject,
+                "body": body,
+                "cta": cta["label"],
+                "spam_score": spam_analysis["score"],
+                "spam_risk_level": spam_analysis["risk_level"],
+                "engagement_score": engagement["score"],
+                "engagement_rating": engagement["rating"],
+            },
+            file_path=history_file,
+        )
 
     return result
 
@@ -435,6 +440,7 @@ def generate_email(
 def generate_ab_variants(
     payload: dict[str, Any],
     save_to_history: bool = False,
+    history_file: Path | str = HISTORY_FILE,
 ) -> dict[str, Any]:
     """
     Generate two meaningfully different A/B email variants and compare their heuristic scores.
@@ -460,20 +466,23 @@ def generate_ab_variants(
 
     if save_to_history:
         for label, var in (("A", variant_a), ("B", variant_b)):
-            append_history_entry({
-                "kind": f"ab_variant_{label.lower()}",
-                "campaign_type": var["campaign_type"],
-                "tone": var["tone"],
-                "audience_type": var["audience_type"],
-                "product_name": var["product_name"],
-                "subject": var["subject"],
-                "body": var["body"],
-                "cta": var["cta"]["label"],
-                "spam_score": var["spam_analysis"]["score"],
-                "spam_risk_level": var["spam_analysis"]["risk_level"],
-                "engagement_score": var["engagement_estimate"]["score"],
-                "engagement_rating": var["engagement_estimate"]["rating"],
-            })
+            append_history_entry(
+                {
+                    "kind": f"ab_variant_{label.lower()}",
+                    "campaign_type": var["campaign_type"],
+                    "tone": var["tone"],
+                    "audience_type": var["audience_type"],
+                    "product_name": var["product_name"],
+                    "subject": var["subject"],
+                    "body": var["body"],
+                    "cta": var["cta"]["label"],
+                    "spam_score": var["spam_analysis"]["score"],
+                    "spam_risk_level": var["spam_analysis"]["risk_level"],
+                    "engagement_score": var["engagement_estimate"]["score"],
+                    "engagement_rating": var["engagement_estimate"]["rating"],
+                },
+                file_path=history_file,
+            )
 
     return result
 
@@ -481,6 +490,7 @@ def generate_ab_variants(
 def generate_sequence(
     payload: dict[str, Any],
     save_to_history: bool = False,
+    history_file: Path | str = HISTORY_FILE,
 ) -> dict[str, Any]:
     """
     Generate a multi-email drip sequence using sequence_blueprints from templates.json.
@@ -611,20 +621,23 @@ def generate_sequence(
 
     if save_to_history:
         for item in emails:
-            append_history_entry({
-                "kind": f"sequence_step_{item['position']}",
-                "campaign_type": cleaned["campaign_type"],
-                "tone": cleaned["tone"],
-                "audience_type": cleaned["audience_type"],
-                "product_name": cleaned["product_name"],
-                "subject": item["subject"],
-                "body": item["body"],
-                "cta": item["cta"]["label"],
-                "spam_score": item["spam_analysis"]["score"],
-                "spam_risk_level": item["spam_analysis"]["risk_level"],
-                "engagement_score": item["engagement_estimate"]["score"],
-                "engagement_rating": item["engagement_estimate"]["rating"],
-            })
+            append_history_entry(
+                {
+                    "kind": f"sequence_step_{item['position']}",
+                    "campaign_type": cleaned["campaign_type"],
+                    "tone": cleaned["tone"],
+                    "audience_type": cleaned["audience_type"],
+                    "product_name": cleaned["product_name"],
+                    "subject": item["subject"],
+                    "body": item["body"],
+                    "cta": item["cta"]["label"],
+                    "spam_score": item["spam_analysis"]["score"],
+                    "spam_risk_level": item["spam_analysis"]["risk_level"],
+                    "engagement_score": item["engagement_estimate"]["score"],
+                    "engagement_rating": item["engagement_estimate"]["rating"],
+                },
+                file_path=history_file,
+            )
 
     return {
         "campaign_type": cleaned["campaign_type"],

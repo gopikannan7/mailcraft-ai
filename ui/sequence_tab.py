@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from src.auth import get_user_history_file
 from src.config import AUDIENCE_TYPES, MAX_SEQUENCE_LENGTH, MIN_SEQUENCE_LENGTH, SUPPORTED_TONES
 from src.email_generator import generate_sequence
 from src.validators import ValidationError
@@ -66,8 +67,10 @@ def render_sequences() -> None:
             "sequence_length": sequence_length,
         }
         try:
+            user = st.session_state.get("current_user") or {}
+            history_file = get_user_history_file(user.get("user_id"))
             st.session_state["sequence_result"] = generate_sequence(
-                payload, save_to_history=save_to_history
+                payload, save_to_history=save_to_history, history_file=history_file
             )
             st.success(f"Generated {sequence_length}-email sequence successfully.")
         except ValidationError as exc:
